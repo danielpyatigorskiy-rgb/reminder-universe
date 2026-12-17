@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4dd">
+  <title>Вход — Reminder Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+  <script src="tooltip.js" defer></script>
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <section class="auth-card" aria-label="Вход в Reminder Universe">
+      <div class="auth-head">
+        <img class="auth-mascot" src="assets/mascot/front.png" alt="Огненный дух" draggable="false">
+        <a class="logo auth-logo" href="/" aria-label="Reminder Universe — главная">
+          <span class="logo-icon">✓</span>
+          <span>Reminder <span class="logo-light">Universe</span></span>
+        </a>
+        <p class="auth-tagline">Твои задачи — твой огонь 🔥</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab selected" id="tabLogin" role="tab" aria-selected="true" aria-controls="formLogin">Вход</button>
+        <button class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="formRegister">Регистрация</button>
+      </div>
+
+      <div id="authError" class="auth-error" role="alert" hidden></div>
+
+      <!-- login -->
+      <form id="formLogin" class="auth-form" novalidate>
+        <div class="field">
+          <label for="loginName">Имя</label>
+          <input id="loginName" type="text" maxlength="40" autocomplete="username" placeholder="Ваше имя" required>
+          <p class="field-error" id="loginNameError" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Пароль</label>
+          <div class="password-box">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Показать или скрыть пароль" data-tip="Показать/скрыть пароль">👁</button>
+          </div>
+          <p class="field-error" id="loginPasswordError" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="button button-primary button-block" id="loginSubmit">
+          <span class="btn-label">Войти</span><span class="btn-spinner" hidden></span>
+        </button>
+        <p class="auth-switch-hint">Впервые здесь? <button type="button" class="link-button" data-switch="register">Создать аккаунт</button></p>
+      </form>
+
+      <!-- register -->
+      <form id="formRegister" class="auth-form" hidden novalidate>
+        <div class="field">
+          <label for="regName">Как вас зовут?</label>
+          <input id="regName" type="text" maxlength="40" autocomplete="name" placeholder="Например, Алекс" required>
+          <p class="field-error" id="regNameError" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="regPassword">Пароль</label>
+          <div class="password-box">
+            <input id="regPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Минимум 8 символов" required>
+            <button type="button" class="password-toggle" data-target="regPassword" aria-label="Показать или скрыть пароль" data-tip="Показать/скрыть пароль">👁</button>
+          </div>
+          <p class="field-error" id="regPasswordError" role="alert" hidden></p>
+          <p class="field-hint">Минимум 8 символов. Пароль хранится только в виде хеша — его не увидит даже админ.</p>
+        </div>
+        <button type="submit" class="button button-primary button-block" id="registerSubmit">
+          <span class="btn-label">Создать аккаунт</span><span class="btn-spinner" hidden></span>
+        </button>
+        <p class="auth-switch-hint">Уже есть аккаунт? <button type="button" class="link-button" data-switch="login">Войти</button></p>
+      </form>
+    </section>
+
+    <p class="auth-footer">Reminder Universe © 2026 · данные каждого пользователя хранятся отдельно</p>
+  </main>
+</body>
+</html>

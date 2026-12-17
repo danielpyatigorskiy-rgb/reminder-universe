@@ -1,0 +1,16 @@
+{
+  "name": "reminder-universe",
+  "version": "3.0.0",
+  "description": "Reminder Universe — multi-user task platform with a living mascot",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
